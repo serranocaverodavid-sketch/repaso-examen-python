@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Repaso Registro de Equipos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: una columna de estudio (máx. 1040px) con barra de secciones fija arriba; azul y amarillo de Python, el amarillo solo como subrayador. */
+:root {
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-2: #e8eef6;
+  --ink: #13213a;
+  --muted: #56627a;
+  --line: #d3dbe7;
+  --accent: #2b5ea7;
+  --accent-soft: #dde8f7;
+  --accent-ink: #ffffff;
+  --mark: #ffd43b;
+  --mark-ink: #2c2200;
+  --ok: #17734a;
+  --ok-bg: #e1f3e9;
+  --bad: #b42318;
+  --bad-bg: #fbe8e6;
+  --warn-bg: #fff6d6;
+  --warn-ink: #5c4600;
+
+  --code-bg: #ffffff;
+  --code-gutter: #8a96a8;
+  --code-line: #e3e9f1;
+  --t-kw: #0000ff;
+  --t-ctrl: #af00db;
+  --t-fn: #795e26;
+  --t-var: #001080;
+  --t-str: #a31515;
+  --t-com: #008000;
+  --t-num: #098658;
+  --t-plain: #1f1f1f;
+
+  --term-bg: #0d1726;
+  --term-fg: #d6e2f2;
+  --term-dim: #7f91ab;
+  --term-ok: #7ee0a5;
+  --term-bad: #ff9a8f;
+  --term-prompt: #ffd43b;
+
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c121b; --surface: #131c29; --surface-2: #1a2535; --ink: #e5ecf6; --muted: #9aa8bd; --line: #283548;
+    --accent: #7aa9ee; --accent-soft: #1b2b44; --accent-ink: #0c121b;
+    --mark: #ffd43b; --mark-ink: #2c2200;
+    --ok: #63d394; --ok-bg: #11301f; --bad: #ff8b7e; --bad-bg: #3a1613; --warn-bg: #3a3011; --warn-ink: #ffe08a;
+    --code-bg: #1e1e1e; --code-gutter: #6e7681; --code-line: #2a2f37;
+    --t-kw: #569cd6; --t-ctrl: #c586c0; --t-fn: #dcdcaa; --t-var: #9cdcfe; --t-str: #ce9178; --t-com: #6a9955; --t-num: #b5cea8; --t-plain: #d4d4d4;
+    --term-bg: #070c14; --term-fg: #d6e2f2; --term-dim: #7f91ab;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c121b; --surface: #131c29; --surface-2: #1a2535; --ink: #e5ecf6; --muted: #9aa8bd; --line: #283548;
+  --accent: #7aa9ee; --accent-soft: #1b2b44; --accent-ink: #0c121b;
+  --mark: #ffd43b; --mark-ink: #2c2200;
+  --ok: #63d394; --ok-bg: #11301f; --bad: #ff8b7e; --bad-bg: #3a1613; --warn-bg: #3a3011; --warn-ink: #ffe08a;
+  --code-bg: #1e1e1e; --code-gutter: #6e7681; --code-line: #2a2f37;
+  --t-kw: #569cd6; --t-ctrl: #c586c0; --t-fn: #dcdcaa; --t-var: #9cdcfe; --t-str: #ce9178; --t-com: #6a9955; --t-num: #b5cea8; --t-plain: #d4d4d4;
+  --term-bg: #070c14; --term-fg: #d6e2f2; --term-dim: #7f91ab;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Barra superior */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.brand span { background: var(--mark); color: var(--mark-ink); padding: 0 6px; border-radius: 4px; }
+.nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  color: var(--muted); text-decoration: none; font-weight: 700; font-size: 0.92rem;
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+}
+.nav a:hover { color: var(--ink); background: var(--surface-2); }
+.nav a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Cabecera */
+.hero { padding-block: 48px 28px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.78rem; font-weight: 700; color: var(--accent); margin: 0 0 10px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.12; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; max-width: 18ch; }
+h1 .hl { background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%); padding: 0 2px; }
+:root[data-theme="dark"] h1 .hl { color: var(--ink); }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch; margin: 16px 0 0; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+.sec { padding-block: 44px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 24px; max-width: 70ch; }
+.sec-head p { color: var(--muted); }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+:not(pre) > code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+mark { background: var(--mark); color: var(--mark-ink); padding: 0 3px; border-radius: 3px; }
+
+/* Plan de estudio */
+.plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+@media (max-width: 720px) { .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .plan { grid-template-columns: 1fr; } }
+.plan label {
+  display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px 14px; cursor: pointer; font-size: 0.95rem; line-height: 1.35;
+}
+.plan input { margin-top: 3px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+.plan label:has(input:checked) { background: var(--ok-bg); border-color: transparent; }
+.plan label:has(input:checked) span { text-decoration: line-through; color: var(--muted); }
+.plan-note { margin-top: 10px; color: var(--muted); font-size: 0.9rem; }
+
+/* Avisos de la profe */
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.tip { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
+.tip.key { background: var(--warn-bg); border-color: transparent; color: var(--warn-ink); }
+.tip.key strong { color: inherit; }
+.tip .when { font-family: var(--f-mono); font-size: 0.75rem; color: var(--muted); }
+.tip.key .when { color: inherit; opacity: 0.8; }
+.tip strong { font-size: 1.02rem; }
+
+.scale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.scale > div { padding: 16px 18px; display: grid; gap: 4px; align-content: start; border-left: 1px solid var(--line); }
+.scale > div:first-child { border-left: 0; }
+.scale > div:last-child { background: var(--accent-soft); }
+.scale b { font-family: var(--f-display); font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--accent); }
+.scale .when { font-family: var(--f-mono); font-size: 0.75rem; color: var(--muted); }
+.scale p { font-size: 0.94rem; }
+@media (max-width: 640px) { .scale { grid-template-columns: 1fr; } .scale > div { border-left: 0; border-top: 1px solid var(--line); } .scale > div:first-child { border-top: 0; } }
+
+/* Enunciado */
+.two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start; }
+.two > * { min-width: 0; }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.rules { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+.rules li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.rules li:last-child { border-bottom: 0; }
+.rules code { white-space: nowrap; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.pill { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+
+/* Probador */
+.tester { display: grid; gap: 14px; }
+.tester-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.field {
+  font-family: var(--f-mono); font-size: 1.1rem; letter-spacing: 0.04em;
+  padding: 10px 12px; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); color: var(--ink);
+  flex: 1 1 220px; min-width: 0;
+}
+.chars { display: flex; gap: 3px; flex-wrap: wrap; font-family: var(--f-mono); }
+.chars span { width: 26px; height: 32px; display: grid; place-items: center; border-radius: 5px; background: var(--surface-2); font-weight: 600; position: relative; }
+.chars span small { position: absolute; bottom: -16px; font-size: 0.62rem; color: var(--muted); font-weight: 400; }
+.chars .z-pc { background: var(--accent-soft); }
+.chars .z-num { background: var(--ok-bg); }
+.chars .z-let { background: var(--warn-bg); }
+.chars .z-bad { background: var(--bad-bg); color: var(--bad); }
+.checks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.checks li { display: flex; gap: 10px; align-items: baseline; font-size: 0.95rem; }
+.checks li .ic { font-weight: 800; width: 1.2em; flex: none; }
+.checks li.pass .ic { color: var(--ok); }
+.checks li.fail .ic { color: var(--bad); }
+.checks li.skip { color: var(--muted); }
+.verdict { font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; }
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+
+/* Botones */
+button { font: inherit; cursor: pointer; }
+.btn {
+  border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 700; font-size: 0.95rem;
+  background: var(--accent); color: var(--accent-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: var(--surface-2); color: var(--ink); }
+.btn.small { padding: 5px 11px; font-size: 0.85rem; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+  padding: 4px 12px; font-size: 0.85rem; font-family: var(--f-mono);
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Código */
+.code {
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow-x: auto; font-family: var(--f-mono); font-size: 0.86rem; line-height: 1.65;
+}
+.code pre { margin: 0; padding: 14px 0; color: var(--t-plain); min-width: max-content; }
+.code .ln { display: block; padding: 0 18px 0 0; }
+.code .ln::before {
+  content: attr(data-n); display: inline-block; width: 3.2em; padding-right: 1.2em; text-align: right;
+  color: var(--code-gutter); user-select: none;
+}
+.code .ln.hi { background: var(--code-line); }
+.t-kw { color: var(--t-kw); } .t-ctrl { color: var(--t-ctrl); } .t-fn { color: var(--t-fn); } .t-var { color: var(--t-var); }
+.t-str { color: var(--t-str); } .t-com { color: var(--t-com); } .t-num { color: var(--t-num); }
+.code-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.tabs { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; }
+.tabs button { border: 0; background: transparent; color: var(--muted); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+.code-note { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+
+/* Piezas del código */
+.pieces { display: grid; gap: 18px; margin-top: 28px; }
+.piece { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+@media (max-width: 860px) { .piece { grid-template-columns: 1fr; } }
+.piece h3 { margin-bottom: 8px; }
+.piece ul { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.piece .code { font-size: 0.8rem; }
+.tag { font-family: var(--f-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; }
+
+/* Regex */
+.regex { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.rx { display: grid; gap: 2px; text-align: center; min-width: 52px; }
+.rx code { display: block; background: var(--accent-soft); color: var(--ink); padding: 6px 8px; border-radius: 6px; font-size: 0.95rem; font-weight: 600; }
+.rx small { font-size: 0.72rem; color: var(--muted); line-height: 1.25; max-width: 9em; }
+
+/* Orden de trabajo */
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; font-size: 0.95rem; line-height: 1.4; }
+.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 0.85rem; margin-bottom: 8px; }
+.steps li strong { display: block; }
+
+/* Errores */
+.errs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.err { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 8px; align-content: start; }
+.err .bad-line, .err .good-line { font-family: var(--f-mono); font-size: 0.82rem; padding: 6px 10px; border-radius: 6px; overflow-x: auto; white-space: pre; }
+.err .bad-line { background: var(--bad-bg); color: var(--bad); }
+.err .good-line { background: var(--ok-bg); color: var(--ok); }
+.err .msg { font-size: 0.92rem; color: var(--muted); }
+
+/* Simulador */
+.sim { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .sim { grid-template-columns: 1fr; } }
+.term { background: var(--term-bg); color: var(--term-fg); border-radius: var(--radius); font-family: var(--f-mono); font-size: 0.85rem; overflow: hidden; }
+.term-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); color: var(--term-dim); font-size: 0.75rem; flex-wrap: wrap; }
+.term-out { height: 340px; overflow-y: auto; padding: 12px 14px; white-space: pre-wrap; word-break: break-word; }
+.term-out .p { color: var(--term-prompt); }
+.term-out .ok { color: var(--term-ok); }
+.term-out .bad { color: var(--term-bad); }
+.term-out .dim { color: var(--term-dim); font-style: italic; }
+.term-in { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.08); align-items: center; }
+.term-in label { color: var(--term-prompt); white-space: nowrap; }
+.term-in input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--term-fg); font: inherit; outline: none; padding: 4px 0; }
+.term-in input:focus-visible { outline: 2px solid var(--term-prompt); outline-offset: 2px; }
+.state { display: grid; gap: 12px; }
+.state .card { padding: 16px; }
+.state .mono { word-break: break-all; }
+.switch { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; cursor: pointer; }
+.switch input { accent-color: var(--accent); width: 18px; height: 18px; margin-top: 3px; flex: none; }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
+/* Huecos */
+.gaps .code pre { line-height: 2.05; }
+.gap {
+  font-family: var(--f-mono); font-size: 0.86rem; border: 0; border-bottom: 2px solid var(--accent);
+  background: var(--accent-soft); color: var(--ink); padding: 1px 4px; border-radius: 4px 4px 0 0; text-align: center;
+}
+.gap.right { border-bottom-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.gap.wrong { border-bottom-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.gap-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.score { font-weight: 700; }
+
+/* Escribir de memoria */
+.memo textarea {
+  width: 100%; min-height: 320px; font-family: var(--f-mono); font-size: 0.85rem; line-height: 1.55;
+  background: var(--code-bg); color: var(--t-plain); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; resize: vertical; tab-size: 4;
+}
+.memo-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .memo-grid { grid-template-columns: 1fr; } }
+
+/* Test */
+.quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.cats { display: flex; gap: 6px; flex-wrap: wrap; }
+.cats .chip { font-family: var(--f-body); }
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 3vw, 30px); }
+.qmeta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 0.88rem; margin-bottom: 8px; }
+.bar { height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+.bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.25s; }
+.qtext { font-size: 1.18rem; font-weight: 700; line-height: 1.45; }
+.qtext pre, .exp pre { font-family: var(--f-mono); font-size: 0.85rem; background: var(--surface-2); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-weight: 400; margin: 10px 0 0; }
+.opts { display: grid; gap: 8px; margin-top: 18px; }
+.opt {
+  display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; text-align: left;
+  background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 11px 14px; color: var(--ink); font-size: 1rem; line-height: 1.45;
+}
+.opt:hover:not([disabled]) { border-color: var(--accent); }
+.opt .k { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; background: var(--surface-2); font-weight: 800; font-size: 0.85rem; }
+.opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+.opt.correct .k { background: var(--ok); color: var(--surface); }
+.opt.chosen-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.chosen-wrong .k { background: var(--bad); color: var(--surface); }
+.opt[disabled] { cursor: default; }
+.opt span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.exp { margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: var(--surface-2); font-size: 0.98rem; }
+.exp b.ok { color: var(--ok); } .exp b.bad { color: var(--bad); }
+.qnav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.kbd-hint { color: var(--muted); font-size: 0.82rem; }
+.result { text-align: center; display: grid; gap: 12px; justify-items: center; }
+.big { font-family: var(--f-display); font-weight: 800; font-size: clamp(3rem, 9vw, 4.8rem); line-height: 1; }
+.review { text-align: left; width: 100%; display: grid; gap: 10px; margin-top: 8px; }
+.review div { background: var(--bg); border-radius: 8px; padding: 10px 14px; font-size: 0.94rem; }
+
+/* Chuleta */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.sheet .card { padding: 16px 18px; }
+.sheet h3 { font-size: 1rem; margin-bottom: 8px; }
+.sheet dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 0.9rem; }
+.sheet dt { font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.sheet dd { margin: 0; color: var(--muted); }
+
+footer { padding-block: 36px 56px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span>py</span> Repaso</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#avisos">Avisos</a>
+      <a href="#enunciado">Enunciado</a>
+      <a href="#codigo">Código</a>
+      <a href="#errores">Errores</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#huecos">Huecos</a>
+      <a href="#memoria">De memoria</a>
+      <a href="#test">Test</a>
+      <a href="#chuleta">Chuleta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="inicio">
+    <p class="eyebrow">Repaso examen · Programación Python</p>
+    <h1>Registro de <span class="hl">equipos informáticos</span></h1>
+    <p class="lead">Todo lo que se hizo en el vídeo de repaso, ordenado para preparar las dos partes del examen: escribir el programa en Python y el tipo test. Arriba tienes el código explicado; abajo, ejercicios para practicar y un test de <span id="qcount">48</span> preguntas.</p>
+    <div class="plan" id="plan">
+      <label><input type="checkbox" id="p1"><span>Leer los avisos de la profe y el enunciado</span></label>
+      <label><input type="checkbox" id="p2"><span>Entender las 3 funciones y el programa principal</span></label>
+      <label><input type="checkbox" id="p3"><span>Probar códigos en el simulador</span></label>
+      <label><input type="checkbox" id="p4"><span>Rellenar los huecos sin mirar</span></label>
+      <label><input type="checkbox" id="p5"><span>Escribir el programa de memoria</span></label>
+      <label><input type="checkbox" id="p6"><span>Sacar un 8 o más en el test</span></label>
+    </div>
+    <p class="plan-note">Las casillas se guardan en este navegador para que puedas seguir más tarde.</p>
+  </section>
+
+  <section class="sec wrap" id="avisos">
+    <div class="sec-head">
+      <p class="eyebrow">Lo que dijo en clase</p>
+      <h2>Avisos para el examen</h2>
+      <p>Frases de la profesora durante el vídeo que afectan a la nota. El minuto aparece encima de cada una por si quieres volver a verlo.</p>
+    </div>
+    <div class="tips" id="tips-list">
+      <div class="tip key"><span class="when">min 27:01</span><strong>El examen solo tiene dos funciones.</strong><p>En el repaso se hicieron tres (validar, registrar y mostrar), pero avisó de que en el examen habrá dos. Prepara bien validar y registrar.</p></div>
+      <div class="tip key"><span class="when">min 11:05</span><strong>Tener las funciones es condición indispensable para aprobar.</strong><p>Como mínimo escribe la cabecera de cada una (<code>def nombre(parámetros):</code>). Si no te da tiempo a desarrollar alguna, déjala comentada con <code>#</code>.</p></div>
+      <div class="tip"><span class="when">min 11:27</span><strong>Comenta para qué sirve cada función.</strong><p>Encima de cada <code>def</code> pon un comentario tipo <code># FUNCIÓN 1: VALIDAR EL CÓDIGO DEL EQUIPO</code>. Le sirve para evaluar y saber hacer la cabecera puede sumar algún 0,5.</p></div>
+      <div class="tip"><span class="when">min 06:05</span><strong>Pon una cabecera con tu nombre.</strong><p>Primeras líneas del archivo: nombre y apellidos, fecha y una descripción corta, todo como comentario.</p></div>
+      <div class="tip"><span class="when">min 07:52</span><strong>Funciones con verbo en infinitivo.</strong><p><code>validar_codigo</code>, <code>registrar_equipo</code>, <code>mostrar_equipos</code>. Son acciones, como los métodos de un objeto en POO (un coche: frenar, acelerar).</p></div>
+      <div class="tip"><span class="when">min 29:06</span><strong>Mismo orden de parámetros en el def y en la llamada.</strong><p>Si defines <code>registrar_equipo(equipos, codigo)</code>, llámala igual: <code>registrar_equipo(equipos, codigo)</code>. Si los cambias de orden, la lista y el código se intercambian y falla.</p></div>
+      <div class="tip"><span class="when">min 21:59</span><strong>Es lo mismo que la validación de contraseñas.</strong><p>La función de validar sigue el mismo esquema que el ejercicio de contraseñas de clase: comprobar condiciones una a una y devolver <code>False</code> en cuanto una falla.</p></div>
+      <div class="tip"><span class="when">min 38:18</span><strong>Nombre en plural = lista.</strong><p><code>equipos</code> es la lista con todos; <code>equipo</code> es cada uno al recorrerla con <code>for equipo in equipos:</code>.</p></div>
+    </div>
+
+    <h3 style="margin: 32px 0 12px">La nota según lo que funcione</h3>
+    <div class="scale">
+      <div><span class="when">min 24:48</span><b>5</b><p>Validar el código con <code>re</code> y el bucle que termina con FIN.</p></div>
+      <div><span class="when">min 34:01</span><b>6–7</b><p>Además, registrar en la lista y detectar los repetidos.</p></div>
+      <div><span class="when">min 44:25</span><b>+8</b><p>Todo comentado, mostrar los equipos al final y la salida bien presentada.</p></div>
+    </div>
+
+    <h3 style="margin: 32px 0 12px">Orden de trabajo que siguió (y que te conviene seguir)</h3>
+    <ol class="steps">
+      <li><strong>Cabecera</strong>Nombre, fecha y descripción en comentarios.</li>
+      <li><strong>import re</strong>La biblioteca de expresiones regulares.</li>
+      <li><strong>Cabeceras de las funciones</strong>Solo los <code>def</code> con un comentario encima, dejando espacio.</li>
+      <li><strong>Programa principal</strong>Lista vacía, variables, <code>while</code>, <code>input</code> y llamadas a las funciones.</li>
+      <li><strong>Desarrollar cada función</strong>Primero validar, luego registrar, luego mostrar.</li>
+      <li><strong>Probar</strong>Ejecutar con códigos buenos, malos, repetidos y FIN.</li>
+    </ol>
+  </section>
+
+  <section class="sec wrap" id="enunciado">
+    <div class="sec-head">
+      <p class="eyebrow">Enunciado REPASO EXAMEN.docx</p>
+      <h2>Qué pide el ejercicio</h2>
+      <p>Una empresa de mantenimiento informático necesita una aplicación en Python para registrar los equipos que recibe para reparar. El programa pide códigos, comprueba que son correctos, evita duplicados, guarda los válidos en una lista y al final muestra los equipos registrados y un resumen.</p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Reglas del código identificativo</h3>
+        <ul class="rules">
+          <li><span>Tener exactamente <strong>10 caracteres</strong></span><code>len(codigo) != 10</code></li>
+          <li><span>Comenzar por las letras <strong>PC</strong></span><code>^PC</code></li>
+          <li><span>Un <strong>guion</strong> justo después de PC</span><code>-</code></li>
+          <li><span><strong>Cuatro números</strong> después del guion</span><code>[0-9]{4}</code></li>
+          <li><span>Terminar con <strong>tres letras mayúsculas</strong></span><code>[A-Z]{3}$</code></li>
+        </ul>
+        <h3 style="margin-top:20px">Ejemplos del enunciado</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Código</th><th>Resultado</th><th>Motivo</th></tr></thead>
+            <tbody>
+              <tr><td><code>PC-1234ABC</code></td><td><span class="pill ok">Válido</span></td><td>Cumple todas las condiciones</td></tr>
+              <tr><td><code>PC-1234abc</code></td><td><span class="pill bad">No válido</span></td><td>Termina en minúsculas</td></tr>
+              <tr><td><code>PT-1234ABC</code></td><td><span class="pill bad">No válido</span></td><td>No comienza por PC</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px; font-size:0.95rem">Funciones obligatorias del repaso: <strong>validar</strong>, <strong>registrar</strong> y <strong>mostrar</strong> equipos. En el examen, usa exactamente los nombres que pida el enunciado.</p>
+      </div>
+
+      <div class="card tester" aria-labelledby="tester-title">
+        <h3 id="tester-title">Probador de códigos</h3>
+        <p style="color:var(--muted); font-size:0.95rem">Escribe un código y mira qué comprobación de <code>validar_codigo</code> lo para. Se evalúan en el mismo orden que en Python.</p>
+        <div class="tester-row">
+          <label class="sr" for="tcode">Código a probar</label>
+          <input class="field" id="tcode" value="PC-1234ABC" maxlength="16" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="quick" id="tquick"></div>
+        <div class="chars" id="tchars" aria-hidden="true" style="margin-bottom:14px"></div>
+        <ul class="checks" id="tchecks"></ul>
+        <p class="verdict" id="tverdict" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="codigo">
+    <div class="sec-head">
+      <p class="eyebrow">validacion_PC.py</p>
+      <h2>El programa completo</h2>
+      <p>La versión de clase es la que se escribió en el vídeo, con dos arreglos pequeños marcados abajo. La versión mejorada añade el resumen de operaciones que pide el enunciado y respeta el ejemplo <code>PC-1234abc</code>.</p>
+    </div>
+    <div class="code-tools">
+      <div class="tabs" role="tablist" aria-label="Versión del código">
+        <button role="tab" id="tab-clase" aria-selected="true" aria-controls="code-main">Versión de clase</button>
+        <button role="tab" id="tab-mejor" aria-selected="false" aria-controls="code-main">Versión mejorada</button>
+      </div>
+      <button class="btn ghost small" id="copy-code">Copiar código</button>
+    </div>
+    <div class="code" id="code-main" role="tabpanel"></div>
+    <p class="code-note" id="code-note"></p>
+
+    <div class="pieces" id="pieces">
+      <article class="piece">
+        <div>
+          <p class="tag">Inicio del archivo</p>
+          <h3>Cabecera e import</h3>
+          <ul>
+            <li>Las líneas con <code>#</code> son comentarios: Python las ignora. La profe pide nombre, fecha y descripción.</li>
+            <li><code>import re</code> carga la biblioteca de <mark>expresiones regulares</mark>, que sirve para comprobar si una cadena sigue un patrón (letras, números, posiciones).</li>
+            <li>Va arriba del todo, antes de las funciones que la usan.</li>
+          </ul>
+        </div>
+        <div class="code" data-snippet="cab"></div>
+      </article>
+
+      <article class="piece">
+        <div>
+          <p class="tag">Función 1</p>
+          <h3>validar_codigo(codigo)</h3>
+          <ul>
+            <li>Recibe el <mark>parámetro de entrada</mark> <code>codigo</code> (lo que escribió el usuario).</li>
+            <li>Comprueba las reglas una a una. En cuanto una falla, <code>return False</code> y la función termina ahí.</li>
+            <li>Si pasa todas, llega al final y hace <code>return True</code>.</li>
+            <li><code>re.search(patrón, cadena)</code> devuelve un objeto Match si encuentra el patrón o <code>None</code> si no. Por eso se usa <code>if not re.search(...)</code>.</li>
+            <li>Con 10 caracteres + empieza por <code>PC-</code> y 4 números + acaba en 3 mayúsculas, el código queda totalmente comprobado (3 + 4 + 3 = 10).</li>
+          </ul>
+          <div class="regex" aria-label="Desglose del primer patrón">
+            <div class="rx"><code>^</code><small>al principio</small></div>
+            <div class="rx"><code>PC</code><small>letras PC</small></div>
+            <div class="rx"><code>-</code><small>un guion</small></div>
+            <div class="rx"><code>[0-9]</code><small>un dígito</small></div>
+            <div class="rx"><code>{4}</code><small>4 veces</small></div>
+          </div>
+          <div class="regex" aria-label="Desglose del segundo patrón">
+            <div class="rx"><code>[A-Z]</code><small>una mayúscula</small></div>
+            <div class="rx"><code>{3}</code><small>3 veces</small></div>
+            <div class="rx"><code>$</code><small>al final</small></div>
+          </div>
+        </div>
+        <div class="code" data-snippet="f1"></div>
+      </article>
+
+      <article class="piece">
+        <div>
+          <p class="tag">Función 2</p>
+          <h3>registrar_equipo(equipos, codigo)</h3>
+          <ul>
+            <li>Recibe <strong>dos</strong> parámetros: la lista y el código.</li>
+            <li><code>codigo in equipos</code> es <code>True</code> si el código ya está en la lista: se avisa y se devuelve <code>False</code>.</li>
+            <li>Si no está, <code>equipos.append(codigo)</code> lo añade al final y devuelve <code>True</code>.</li>
+            <li>Como las listas se pasan por referencia, el <code>append</code> dentro de la función cambia la lista del programa principal.</li>
+          </ul>
+        </div>
+        <div class="code" data-snippet="f2"></div>
+      </article>
+
+      <article class="piece">
+        <div>
+          <p class="tag">Función 3</p>
+          <h3>mostrar_equipo(equipos)</h3>
+          <ul>
+            <li>Si <code>len(equipos) == 0</code> la lista está vacía y lo dice.</li>
+            <li>Si no, imprime el total y recorre la lista con <code>for equipo in equipos:</code>.</li>
+            <li>Para meter una variable dentro del texto: <code>f"equipo: {equipo}"</code>, con las llaves <strong>dentro</strong> de las comillas.</li>
+          </ul>
+        </div>
+        <div class="code" data-snippet="f3"></div>
+      </article>
+
+      <article class="piece">
+        <div>
+          <p class="tag">Programa principal</p>
+          <h3>Lista, bucle y llamadas</h3>
+          <ul>
+            <li><code>equipos = []</code>: lista vacía donde se guardan los códigos válidos.</li>
+            <li><code>codigo = ""</code>: se <mark>inicializa</mark> para que el <code>while</code> pueda comprobarla la primera vez. Como vale <code>""</code>, es distinta de <code>"FIN"</code> y entra.</li>
+            <li><code>.upper()</code> en el <code>input</code> pasa todo a mayúsculas para que <code>fin</code> también termine. Ojo: también convierte <code>pc-1234abc</code> en válido.</li>
+            <li><code>if codigo != "FIN":</code> evita validar la palabra FIN como si fuera un código.</li>
+            <li>Lo que devuelve cada función se guarda en una variable (<code>resultado</code>, <code>registrado</code>) y se comprueba con <code>if</code>.</li>
+            <li>Al salir del bucle (sin sangría) se llama a <code>mostrar_equipos(equipos)</code>.</li>
+          </ul>
+        </div>
+        <div class="code" data-snippet="main"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="errores">
+    <div class="sec-head">
+      <p class="eyebrow">Fallos que salieron en el vídeo</p>
+      <h2>Errores típicos y cómo arreglarlos</h2>
+      <p>Todos aparecieron en pantalla durante el repaso. Son carne de pregunta tipo test.</p>
+    </div>
+    <div class="errs">
+      <div class="err"><h3>Parámetro con guiones bajos</h3>
+        <div class="bad-line">def validar_codigo(_____):</div>
+        <div class="good-line">def validar_codigo(codigo):</div>
+        <p class="msg">En el vídeo la función se quedó con <code>_____</code> como parámetro y aun así funcionaba: <code>_____</code> es un nombre de variable válido y, como dentro se usa <code>codigo</code>, Python cogía la variable <code>codigo</code> del programa principal. Funciona por casualidad. En el examen pon el parámetro de verdad.</p></div>
+      <div class="err"><h3>Las llaves fuera de la f-string</h3>
+        <div class="bad-line">print(f"equipo: ",{equipo})</div>
+        <div class="good-line">print(f"equipo: {equipo}")</div>
+        <p class="msg">La versión mala imprime <code>equipo:  {'PC-1234ABC'}</code>: las llaves fuera de las comillas crean un conjunto (set). Las llaves van dentro del texto con la <code>f</code> delante.</p></div>
+      <div class="err"><h3>SyntaxError: falta una coma</h3>
+        <div class="bad-line">print (f"equipo: "{equipo})</div>
+        <div class="good-line">print(f"equipo: {equipo}")</div>
+        <p class="msg">Python dice <code>SyntaxError: invalid syntax. Perhaps you forgot a comma?</code> porque hay una cadena y algo pegado sin separar.</p></div>
+      <div class="err"><h3>true / false en minúscula</h3>
+        <div class="bad-line">return false</div>
+        <div class="good-line">return False</div>
+        <p class="msg">Los booleanos son <code>True</code> y <code>False</code> con mayúscula. En minúscula da <code>NameError</code>.</p></div>
+      <div class="err"><h3>Print con mayúscula</h3>
+        <div class="bad-line">Print("equipo registrado")</div>
+        <div class="good-line">print("equipo registrado")</div>
+        <p class="msg">Python distingue mayúsculas y minúsculas: <code>Print</code> no existe (<code>NameError</code>).</p></div>
+      <div class="err"><h3>"validar_codigo no está definido"</h3>
+        <div class="bad-line">#def validar_codigo(codigo):</div>
+        <div class="good-line">def validar_codigo(codigo):</div>
+        <p class="msg">VS Code lo marcó en naranja porque la función se llamaba pero su <code>def</code> estaba comentado. Una función tiene que estar definida antes de llamarla.</p></div>
+      <div class="err"><h3>fin en minúsculas no terminaba</h3>
+        <div class="bad-line">codigo = input("... ")</div>
+        <div class="good-line">codigo = input("... ").upper()</div>
+        <p class="msg">Al escribir <code>fin</code> el programa decía "resultado inválido" porque comparaba con <code>"FIN"</code>. Se arregló con <code>.upper()</code> en el input. Efecto secundario: <code>pc-1234abc</code> pasa a ser válido.</p></div>
+      <div class="err"><h3>Faltan los dos puntos</h3>
+        <div class="bad-line">if codigo != "FIN"</div>
+        <div class="good-line">if codigo != "FIN":</div>
+        <p class="msg"><code>if</code>, <code>else</code>, <code>while</code>, <code>for</code> y <code>def</code> terminan siempre en <code>:</code> y lo de dentro va con sangría (4 espacios).</p></div>
+      <div class="err"><h3>KeyboardInterrupt</h3>
+        <div class="bad-line">Ctrl + C mientras espera el input</div>
+        <div class="good-line">Escribe FIN para salir</div>
+        <p class="msg">No es un fallo del código: es que se cortó el programa a mano. El traceback lo muestra en la línea del <code>input</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="simulador">
+    <div class="sec-head">
+      <p class="eyebrow">Terminal de práctica</p>
+      <h2>Simulador del programa</h2>
+      <p>Funciona igual que el programa de clase: escribe códigos, pulsa Enter y mira qué imprime y cómo cambia la lista. Escribe <code>FIN</code> para ver la función de mostrar.</p>
+    </div>
+    <div class="sim">
+      <div class="term">
+        <div class="term-bar"><span>PS D:\PROG PYTHON\REPASO EXAMEN&gt; python validacion_PC.py</span><button class="btn ghost small" id="sim-reset">Reiniciar</button></div>
+        <div class="term-out" id="sim-out" aria-live="polite"></div>
+        <form class="term-in" id="sim-form" autocomplete="off">
+          <label for="sim-in">&gt;</label>
+          <input id="sim-in" spellcheck="false" placeholder="Escribe un código y pulsa Enter">
+        </form>
+      </div>
+      <div class="state">
+        <div class="card">
+          <h3 style="font-size:1rem">Variables ahora mismo</h3>
+          <p class="mono" style="margin-top:8px; font-size:0.85rem">equipos = <span id="sim-list">[]</span></p>
+          <p class="mono" style="margin-top:4px; font-size:0.85rem">codigo = <span id="sim-code">""</span></p>
+          <p class="mono" style="margin-top:4px; font-size:0.85rem">len(equipos) = <span id="sim-len">0</span></p>
+        </div>
+        <div class="card">
+          <label class="switch"><input type="checkbox" id="sim-upper" checked><span>Aplicar <code>.upper()</code> al input, como en clase. Quítalo y prueba <code>pc-1234abc</code> para ver la diferencia.</span></label>
+          <p style="margin-top:12px; font-size:0.9rem; color:var(--muted)">Prueba rápida:</p>
+          <div class="quick" id="sim-quick"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap gaps" id="huecos">
+    <div class="sec-head">
+      <p class="eyebrow">Ejercicio 1</p>
+      <h2>Rellena los huecos</h2>
+      <p>El programa con 18 huecos. Rellénalos sin mirar arriba y pulsa Comprobar. Tab pasa al siguiente hueco.</p>
+    </div>
+    <div class="code" id="gap-code"></div>
+    <div class="gap-bar">
+      <button class="btn" id="gap-check">Comprobar</button>
+      <button class="btn ghost" id="gap-show">Ver solución</button>
+      <button class="btn ghost" id="gap-clear">Borrar</button>
+      <span class="score" id="gap-score" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="sec wrap memo" id="memoria">
+    <div class="sec-head">
+      <p class="eyebrow">Ejercicio 2</p>
+      <h2>Escríbelo de memoria</h2>
+      <p>Como en el examen: escribe el programa entero aquí (o pégalo desde VS Code) y pulsa Revisar. La lista comprueba que no te falta ninguna pieza y avisa de los errores típicos. No ejecuta el código: para eso usa VS Code.</p>
+    </div>
+    <div class="memo-grid">
+      <div>
+        <label class="sr" for="memo-text">Tu código</label>
+        <textarea id="memo-text" spellcheck="false" placeholder="# Tu nombre y apellidos - fecha&#10;# Registro de equipos informáticos&#10;&#10;import re&#10;..."></textarea>
+        <div class="gap-bar"><button class="btn" id="memo-check">Revisar</button><button class="btn ghost" id="memo-clear">Borrar</button><span class="score" id="memo-score" aria-live="polite"></span></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1rem">Piezas que debe tener</h3>
+        <ul class="checks" id="memo-list"></ul>
+        <ul class="checks" id="memo-warn" style="margin-top:14px"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="test">
+    <div class="sec-head">
+      <p class="eyebrow">Parte tipo test</p>
+      <h2>Test de práctica</h2>
+      <p>Preguntas sobre lo que salió en el vídeo: expresiones regulares, funciones, listas, bucles y errores. Cada respuesta trae la explicación. Las opciones se barajan cada vez. Teclas: 1–4 para responder, Enter para seguir.</p>
+    </div>
+    <div class="quiz-head">
+      <div class="cats" id="cats" role="group" aria-label="Tema"></div>
+      <button class="btn ghost small" id="q-restart">Empezar de nuevo</button>
+    </div>
+    <div class="qcard" id="qcard"></div>
+  </section>
+
+  <section class="sec wrap" id="chuleta">
+    <div class="sec-head">
+      <p class="eyebrow">Para el último repaso</p>
+      <h2>Chuleta</h2>
+    </div>
+    <div class="sheet">
+      <div class="card"><h3>Expresiones regulares</h3><dl>
+        <dt>import re</dt><dd>cargar la biblioteca</dd>
+        <dt>re.search(p, s)</dt><dd>busca p en cualquier parte; Match o None</dd>
+        <dt>re.match(p, s)</dt><dd>solo al principio de s</dd>
+        <dt>re.fullmatch(p, s)</dt><dd>s entera debe cumplir p</dd>
+        <dt>^  $</dt><dd>principio / final de la cadena</dd>
+        <dt>[0-9]  \d</dt><dd>un dígito</dd>
+        <dt>[A-Z]</dt><dd>una mayúscula (sin Ñ)</dd>
+        <dt>[a-z]</dt><dd>una minúscula</dd>
+        <dt>{4}</dt><dd>exactamente 4 veces lo anterior</dd>
+        <dt>r"..."</dt><dd>cadena raw: la \ no escapa</dd>
+      </dl></div>
+      <div class="card"><h3>Funciones</h3><dl>
+        <dt>def f(a, b):</dt><dd>definir con parámetros</dd>
+        <dt>return x</dt><dd>devuelve x y sale de la función</dd>
+        <dt>sin return</dt><dd>devuelve None</dd>
+        <dt>r = f(1, 2)</dt><dd>llamar y guardar lo devuelto</dd>
+        <dt>nombres</dt><dd>verbo en infinitivo: validar_codigo</dd>
+      </dl></div>
+      <div class="card"><h3>Listas</h3><dl>
+        <dt>l = []</dt><dd>lista vacía</dd>
+        <dt>l.append(x)</dt><dd>añadir al final</dd>
+        <dt>x in l</dt><dd>True si x está en l</dd>
+        <dt>x not in l</dt><dd>True si no está</dd>
+        <dt>len(l)</dt><dd>número de elementos</dd>
+        <dt>for x in l:</dt><dd>recorrer uno a uno</dd>
+      </dl></div>
+      <div class="card"><h3>Cadenas y entrada</h3><dl>
+        <dt>input("...")</dt><dd>siempre devuelve str</dd>
+        <dt>s.upper()</dt><dd>todo a mayúsculas</dd>
+        <dt>s.lower()</dt><dd>todo a minúsculas</dd>
+        <dt>s.strip()</dt><dd>quita espacios de los lados</dd>
+        <dt>len(s)</dt><dd>número de caracteres</dd>
+        <dt>f"Hola {n}"</dt><dd>variable dentro del texto</dd>
+        <dt>print(a, b)</dt><dd>separa con un espacio</dd>
+      </dl></div>
+      <div class="card"><h3>Control</h3><dl>
+        <dt>while c != "FIN":</dt><dd>repite mientras se cumpla</dd>
+        <dt>if / elif / else</dt><dd>decisiones; acaban en :</dd>
+        <dt>==  !=</dt><dd>igual / distinto (comparar)</dd>
+        <dt>=</dt><dd>asignar</dd>
+        <dt>not</dt><dd>invierte: not None es True</dd>
+        <dt>sangría</dt><dd>4 espacios marcan el bloque</dd>
+      </dl></div>
+      <div class="card"><h3>Errores</h3><dl>
+        <dt>SyntaxError</dt><dd>código mal escrito (faltan : , comas, paréntesis)</dd>
+        <dt>NameError</dt><dd>nombre que no existe (false, Print, variable sin crear)</dd>
+        <dt>IndentationError</dt><dd>sangría incorrecta</dd>
+        <dt>TypeError</dt><dd>tipo equivocado o parámetros que no cuadran</dd>
+        <dt>KeyboardInterrupt</dt><dd>Ctrl+C</dd>
+      </dl></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Hecho a partir del vídeo PREPARACIONEXAMEN.mp4 (repaso del 25/11/2026). El código de las dos versiones se ha ejecutado en Python para comprobar que la salida que se muestra aquí es la real.</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- utilidades ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function md(s) { return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>"); }
+
+  /* ---------- resaltado de Python (colores de VS Code) ---------- */
+  var KW = { "def":1, "in":1, "not":1, "and":1, "or":1, "True":1, "False":1, "None":1, "is":1 };
+  var CTRL = { "return":1, "if":1, "elif":1, "else":1, "while":1, "for":1, "import":1, "from":1, "break":1, "continue":1, "pass":1 };
+  var BUILTIN = { "print":1, "len":1, "input":1, "range":1, "str":1, "int":1 };
+  function hl(src) {
+    var out = "", i = 0, n = src.length, prev = "";
+    while (i < n) {
+      var c = src[i];
+      var ph = /^§\d+§/.exec(src.slice(i, i + 6));
+      if (ph) { out += ph[0]; i += ph[0].length; continue; }
+      if (c === "#") { var j = src.indexOf("\n", i); if (j < 0) j = n; out += '<span class="t-com">' + esc(src.slice(i, j)) + "</span>"; i = j; prev = ""; continue; }
+      var m = /^([rRfF]{0,2})(["'])/.exec(src.slice(i, i + 4));
+      if (m && !/\w/.test(src[i - 1] || "")) {
+        var q = m[2], k = i + m[0].length;
+        while (k < n && src[k] !== q && src[k] !== "\n") k++;
+        k++;
+        var s = esc(src.slice(i, k));
+        if (/f/i.test(m[1])) s = s.replace(/\{([^{}]*)\}/g, '</span><span class="t-kw">{</span><span class="t-var">$1</span><span class="t-kw">}</span><span class="t-str">');
+        out += '<span class="t-str">' + s + "</span>"; i = k; prev = ""; continue;
+      }
+      var w = /^[A-Za-z_]\w*/.exec(src.slice(i));
+      if (w) {
+        var word = w[0], after = src.slice(i + word.length).match(/^\s*(.)/), cls;
+        if (CTRL[word]) cls = "t-ctrl";
+        else if (KW[word]) cls = "t-kw";
+        else if (prev === "def" || (after && after[1] === "(")) cls = "t-fn";
+        else cls = "t-var";
+        out += '<span class="' + cls + '">' + word + "</span>"; i += word.length; prev = word; continue;
+      }
+      var d = /^\d+/.exec(src.slice(i));
+      if (d) { out += '<span class="t-num">' + d[0] + "</span>"; i += d[0].length; continue; }
+      out += esc(c); i++;
+    }
+    return out;
+  }
+  function renderCode(el, src, start) {
+    var lines = hl(src).split("\n");
+    var html = lines.map(function (l, idx) { return '<span class="ln" data-n="' + ((start || 1) + idx) + '">' + (l || " ") + "</span>"; }).join("\n");
+    el.innerHTML = "<pre><code>" + html + "</code></pre>";
+  }
+
+  /* ---------- código ---------- */
+  var CLASE = [
+    "# MONTSE MORALES  ex - 25/11/26",
+    "# REGISTRO de equipos informáticos",
+    "",
+    "import re # importacion de la biblioteca expresión regular de string = codigo.",
+    "",
+    "# FUNCIÓN 1: VALIDAR EL CÓDIGO DEL EQUIPO",
+    "def validar_codigo(codigo): # parametro de entrada",
+    "    if len(codigo) != 10:",
+    "        return False",
+    "    if not re.search(r\"^PC-[0-9]{4}\", codigo):",
+    "        return False",
+    "    if not re.search(r\"[A-Z]{3}$\", codigo):",
+    "        return False",
+    "    return True",
+    "",
+    "# FUNCIÓN 2: REGISTRAR UN EQUIPO EN LA LISTA",
+    "def registrar_equipo(equipos, codigo): # parametros de entrada",
+    "    if codigo in equipos:",
+    "        print(\"error: el equipo está registrado\")",
+    "        return False",
+    "    else:",
+    "        equipos.append(codigo)",
+    "        return True",
+    "",
+    "# FUNCIÓN 3: MOSTRAR LOS EQUIPOS REGISTRADOS",
+    "def mostrar_equipo(equipos):",
+    "    if len(equipos) == 0:",
+    "        print(\"no hay pc registrados\")",
+    "    else:",
+    "        print(\"total equipos registrados\", len(equipos))",
+    "        print(\" EQUIPOS REGISTRADOS \")",
+    "        print(\"*********************\")",
+    "        for equipo in equipos:",
+    "            print(f\"equipo: {equipo}\")",
+    "            print(\"___________________\")",
+    "",
+    "# programa principal",
+    "",
+    "#inicializar variables",
+    "equipos = []",
+    "codigo = \"\"",
+    "",
+    "while codigo != \"FIN\":",
+    "    #SOLICITAR CODIGO",
+    "    codigo = input(\" Introduce un codigo (FIN para terminar): \").upper()",
+    "    if codigo != \"FIN\":",
+    "        resultado = validar_codigo(codigo)",
+    "        if resultado == True:",
+    "            print(\"codigo válido\")",
+    "            registrado = registrar_equipo(equipos, codigo)",
+    "            if registrado == True:",
+    "                print(\"equipo registrado\")",
+    "            else:",
+    "                print(\"equipo no registrado\")",
+    "        else:",
+    "            print(\"resultado invalido\")",
+    "",
+    "mostrar_equipo(equipos)"
+  ].join("\n");
+
+  var MEJOR = [
+    "# TU NOMBRE Y APELLIDOS - Examen 30/11/2026",
+    "# Registro de equipos informáticos",
+    "",
+    "import re  # biblioteca de expresiones regulares",
+    "",
+    "# FUNCIÓN 1: VALIDAR EL CÓDIGO DEL EQUIPO",
+    "def validar_codigo(codigo):",
+    "    if len(codigo) != 10:                        # exactamente 10 caracteres",
+    "        return False",
+    "    if not re.search(r\"^PC-[0-9]{4}\", codigo):   # PC + guion + 4 números al principio",
+    "        return False",
+    "    if not re.search(r\"[A-Z]{3}$\", codigo):      # 3 mayúsculas al final",
+    "        return False",
+    "    return True",
+    "",
+    "# FUNCIÓN 2: REGISTRAR UN EQUIPO EN LA LISTA",
+    "def registrar_equipo(equipos, codigo):",
+    "    if codigo in equipos:",
+    "        print(\"Error: el equipo ya está registrado\")",
+    "        return False",
+    "    equipos.append(codigo)",
+    "    return True",
+    "",
+    "# FUNCIÓN 3: MOSTRAR LOS EQUIPOS REGISTRADOS",
+    "def mostrar_equipos(equipos):",
+    "    if len(equipos) == 0:",
+    "        print(\"No hay equipos registrados\")",
+    "    else:",
+    "        print(\"EQUIPOS REGISTRADOS\")",
+    "        print(\"*******************\")",
+    "        for equipo in equipos:",
+    "            print(f\"Equipo: {equipo}\")",
+    "        print(\"Total equipos registrados:\", len(equipos))",
+    "",
+    "# PROGRAMA PRINCIPAL",
+    "equipos = []",
+    "registrados = 0",
+    "invalidos = 0",
+    "duplicados = 0",
+    "codigo = \"\"",
+    "",
+    "while codigo.upper() != \"FIN\":",
+    "    codigo = input(\"Introduce un código (FIN para terminar): \").strip()",
+    "    if codigo.upper() != \"FIN\":",
+    "        if validar_codigo(codigo):",
+    "            if registrar_equipo(equipos, codigo):",
+    "                registrados += 1",
+    "                print(\"Equipo registrado\")",
+    "            else:",
+    "                duplicados += 1",
+    "        else:",
+    "            invalidos += 1",
+    "            print(\"Código no válido\")",
+    "",
+    "mostrar_equipos(equipos)",
+    "print(\"RESUMEN DE OPERACIONES\")",
+    "print(\"Registrados:\", registrados)",
+    "print(\"Rechazados por formato:\", invalidos)",
+    "print(\"Rechazados por duplicado:\", duplicados)"
+  ].join("\n");
+
+  var NOTES = {
+    clase: "Arreglos respecto al vídeo: el parámetro de validar_codigo era _____ y se ha cambiado por codigo, y el print de la función 3 tenía las llaves fuera de la f-string (salía {'PC-1234ABC'}). Ese print se ha corregido aquí. Lo demás es igual que en clase.",
+    mejor: "Cambios: no pasa todo a mayúsculas (así PC-1234abc se rechaza como dice el enunciado, pero fin en minúscula sigue terminando gracias a codigo.upper() en las comparaciones), usa if validar_codigo(codigo): directamente y cuenta registrados, inválidos y duplicados para el resumen final."
+  };
+  var current = "clase";
+  function showCode(which) {
+    current = which;
+    renderCode($("#code-main"), which === "clase" ? CLASE : MEJOR);
+    $("#code-note").textContent = NOTES[which];
+    $("#tab-clase").setAttribute("aria-selected", which === "clase");
+    $("#tab-mejor").setAttribute("aria-selected", which === "mejor");
+  }
+  $("#tab-clase").addEventListener("click", function () { showCode("clase"); });
+  $("#tab-mejor").addEventListener("click", function () { showCode("mejor"); });
+  $("#copy-code").addEventListener("click", function () {
+    var txt = current === "clase" ? CLASE : MEJOR, b = this;
+    function done(ok) { b.textContent = ok ? "Copiado" : "Selecciona y copia a mano"; setTimeout(function () { b.textContent = "Copiar código"; }, 1800); }
+    try {
+      navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { selectCode(); done(false); });
+    } catch (e) { selectCode(); done(false); }
+  });
+  function selectCode() { try { var r = document.createRange(); r.selectNodeContents($("#code-main")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} }
+  showCode("clase");
+
+  var CL = CLASE.split("\n");
+  var SNIP = {
+    cab: [1, CL.slice(0, 4).join("\n")],
+    f1: [6, CL.slice(5, 14).join("\n")],
+    f2: [16, CL.slice(15, 23).join("\n")],
+    f3: [25, CL.slice(24, 35).join("\n")],
+    main: [37, CL.slice(36).join("\n")]
+  };
+  $$("[data-snippet]").forEach(function (el) { var s = SNIP[el.getAttribute("data-snippet")]; renderCode(el, s[1], s[0]); });
+
+  /* ---------- plan de estudio ---------- */
+  var plan = store("rep-plan") || {};
+  $$("#plan input").forEach(function (cb) {
+    cb.checked = !!plan[cb.id];
+    cb.addEventListener("change", function () { plan[cb.id] = cb.checked; store("rep-plan", plan); });
+  });
+
+  /* ---------- validación (misma lógica que Python) ---------- */
+  function checks(code) {
+    var r = [];
+    var lenOk = code.length === 10;
+    r.push({ t: "len(codigo) != 10  →  tiene " + code.length + " caracteres", ok: lenOk });
+    var startOk = /^PC-[0-9]{4}/.test(code);
+    r.push({ t: 're.search(r"^PC-[0-9]{4}")  →  empieza por PC, guion y 4 números', ok: startOk, skip: !lenOk });
+    var endOk = /[A-Z]{3}$/.test(code);
+    r.push({ t: 're.search(r"[A-Z]{3}$")  →  acaba en 3 mayúsculas', ok: endOk, skip: !lenOk || !startOk });
+    return { list: r, valid: lenOk && startOk && endOk };
+  }
+  function whyNot(code) {
+    if (code.length !== 10) return "tiene " + code.length + " caracteres y deben ser 10";
+    if (!/^PC/.test(code)) return "no comienza por PC";
+    if (code[2] !== "-") return "no tiene el guion justo después de PC";
+    if (!/^PC-[0-9]{4}/.test(code)) return "no tiene 4 números después del guion";
+    if (/[a-z]{3}$/.test(code)) return "termina en minúsculas";
+    return "no termina en 3 letras mayúsculas";
+  }
+
+  /* ---------- probador ---------- */
+  var tin = $("#tcode");
+  ["PC-1234ABC", "PC-1234abc", "PT-1234ABC", "PC-12345ABC", "PC-123ABCD", "PC1234ABCD", "PC-1234AB1"].forEach(function (c) {
+    var b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = c;
+    b.addEventListener("click", function () { tin.value = c; runTester(); });
+    $("#tquick").appendChild(b);
+  });
+  function zone(i, ch) {
+    if (i < 2) return ch === "PC"[i] ? "z-pc" : "z-bad";
+    if (i === 2) return ch === "-" ? "z-pc" : "z-bad";
+    if (i < 7) return /[0-9]/.test(ch) ? "z-num" : "z-bad";
+    if (i < 10) return /[A-Z]/.test(ch) ? "z-let" : "z-bad";
+    return "z-bad";
+  }
+  function runTester() {
+    var code = tin.value;
+    $("#tchars").innerHTML = code.split("").map(function (ch, i) { return '<span class="' + zone(i, ch) + '">' + esc(ch) + "<small>" + i + "</small></span>"; }).join("");
+    var res = checks(code), stopped = false;
+    $("#tchecks").innerHTML = res.list.map(function (c) {
+      var cls, ic;
+      if (stopped) { cls = "skip"; ic = "·"; }
+      else if (c.ok) { cls = "pass"; ic = "✓"; }
+      else { cls = "fail"; ic = "✗"; stopped = true; }
+      var extra = cls === "skip" ? " (no se llega a comprobar: ya hubo return False)" : "";
+      return '<li class="' + cls + '"><span class="ic">' + ic + '</span><span><code>' + esc(c.t) + "</code>" + extra + "</span></li>";
+    }).join("") + (stopped ? "" : '<li class="pass"><span class="ic">✓</span><span><code>return True</code></span></li>');
+    var v = $("#tverdict");
+    if (!code) { v.textContent = ""; return; }
+    v.className = "verdict " + (res.valid ? "ok" : "bad");
+    v.textContent = res.valid ? "Válido: la función devuelve True" : "No válido: " + whyNot(code);
+  }
+  tin.addEventListener("input", runTester);
+  runTester();
+
+  /* ---------- simulador ---------- */
+  var PROMPT = " Introduce un codigo (FIN para terminar): ";
+  var sim = { equipos: [], codigo: "", ended: false };
+  var out = $("#sim-out");
+  function line(txt, cls) { var d = document.createElement("div"); if (cls) d.className = cls; d.textContent = txt; out.appendChild(d); out.scrollTop = out.scrollHeight; }
+  function pyList(l) { return "[" + l.map(function (x) { return "'" + x + "'"; }).join(", ") + "]"; }
+  function simState() {
+    $("#sim-list").textContent = pyList(sim.equipos);
+    $("#sim-code").textContent = '"' + sim.codigo + '"';
+    $("#sim-len").textContent = sim.equipos.length;
+  }
+  function simReset() {
+    sim = { equipos: [], codigo: "", ended: false };
+    out.innerHTML = "";
+    line("# Programa listo. Escribe un código abajo.", "dim");
+    $("#sim-in").disabled = false;
+    simState();
+  }
+  function mostrar() {
+    if (sim.equipos.length === 0) { line("no hay pc registrados"); return; }
+    line("total equipos registrados " + sim.equipos.length);
+    line(" EQUIPOS REGISTRADOS ");
+    line("*********************");
+    sim.equipos.forEach(function (e) { line("equipo: " + e); line("___________________"); });
+  }
+  function simEnter(raw) {
+    if (sim.ended) return;
+    line(PROMPT + raw, "p");
+    var codigo = $("#sim-upper").checked ? raw.toUpperCase() : raw;
+    sim.codigo = codigo;
+    if (codigo !== "FIN") {
+      if (checks(codigo).valid) {
+        line("codigo válido", "ok");
+        if (sim.equipos.indexOf(codigo) >= 0) {
+          line("error: el equipo está registrado", "bad");
+          line("equipo no registrado", "bad");
+        } else {
+          sim.equipos.push(codigo);
+          line("equipo registrado", "ok");
+        }
+      } else {
+        line("resultado invalido", "bad");
+        line("# motivo: " + whyNot(codigo), "dim");
+      }
+      if ($("#sim-upper").checked && raw !== codigo) line("# .upper() lo convirtió en " + codigo, "dim");
+    } else {
+      line("# sale del while y llama a mostrar_equipo(equipos)", "dim");
+      mostrar();
+      line("PS D:\\PROG PYTHON\\REPASO EXAMEN>", "dim");
+      sim.ended = true;
+      $("#sim-in").disabled = true;
+    }
+    simState();
+  }
+  $("#sim-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var i = $("#sim-in"); simEnter(i.value); i.value = ""; if (!sim.ended) i.focus();
+  });
+  $("#sim-reset").addEventListener("click", function () { simReset(); $("#sim-in").focus(); });
+  ["PC-1234ABC", "pc-1234abc", "PT-1234ABC", "PC-8776GKD", "fin"].forEach(function (c) {
+    var b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = c;
+    b.addEventListener("click", function () { if (sim.ended) simReset(); simEnter(c); });
+    $("#sim-quick").appendChild(b);
+  });
+  simReset();
+
+  /* ---------- huecos ---------- */
+  var GAPS = [
+    ["re"], ["codigo"], ["len"], ["10"], ["search", "match"], ["^"], ["4"], ["$"], ["True"],
+    ["in"], ["append"], ["=="], ["for"], ["[]", "list()"], ["while"], ["input"], ["upper()"], ["equipos"]
+  ];
+  var GAP_SRC = [
+    "import §0§",
+    "",
+    "# FUNCIÓN 1: VALIDAR EL CÓDIGO DEL EQUIPO",
+    "def validar_codigo(§1§):",
+    "    if §2§(codigo) != §3§:",
+    "        return False",
+    "    if not re.§4§(r\"§5§PC-[0-9]{§6§}\", codigo):",
+    "        return False",
+    "    if not re.search(r\"[A-Z]{3}§7§\", codigo):",
+    "        return False",
+    "    return §8§",
+    "",
+    "# FUNCIÓN 2: REGISTRAR UN EQUIPO EN LA LISTA",
+    "def registrar_equipo(equipos, codigo):",
+    "    if codigo §9§ equipos:",
+    "        print(\"error: el equipo está registrado\")",
+    "        return False",
+    "    else:",
+    "        equipos.§10§(codigo)",
+    "        return True",
+    "",
+    "# FUNCIÓN 3: MOSTRAR LOS EQUIPOS REGISTRADOS",
+    "def mostrar_equipo(equipos):",
+    "    if len(equipos) §11§ 0:",
+    "        print(\"no hay pc registrados\")",
+    "    else:",
+    "        §12§ equipo in equipos:",
+    "            print(f\"equipo: {equipo}\")",
+    "",
+    "# programa principal",
+    "equipos = §13§",
+    "codigo = \"\"",
+    "§14§ codigo != \"FIN\":",
+    "    codigo = §15§(\" Introduce un codigo (FIN para terminar): \").§16§",
+    "    if codigo != \"FIN\":",
+    "        if validar_codigo(codigo) == True:",
+    "            registrado = registrar_equipo(equipos, codigo)",
+    "        else:",
+    "            print(\"resultado invalido\")",
+    "",
+    "mostrar_equipo(§17§)"
+  ].join("\n");
+  (function buildGaps() {
+    var el = $("#gap-code");
+    renderCode(el, GAP_SRC);
+    el.innerHTML = el.innerHTML.replace(/§(\d+)§/g, function (_, n) {
+      var w = Math.max(GAPS[n][0].length, 3) + 1;
+      return '<input class="gap" id="gap' + n + '" data-i="' + n + '" style="width:' + w + 'ch" aria-label="Hueco ' + (+n + 1) + '" autocomplete="off" spellcheck="false" autocapitalize="off">';
+    });
+    var saved = store("rep-gaps") || {};
+    $$(".gap").forEach(function (g) {
+      if (saved[g.id]) g.value = saved[g.id];
+      g.addEventListener("input", function () { g.classList.remove("right", "wrong"); saved[g.id] = g.value; store("rep-gaps", saved); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); checkGaps(); } });
+    });
+  })();
+  function norm(s) { return s.replace(/\s+/g, "").replace(/^\.+/, ""); }
+  function checkGaps() {
+    var ok = 0;
+    $$(".gap").forEach(function (g) {
+      var i = +g.getAttribute("data-i"), v = norm(g.value);
+      var good = GAPS[i].some(function (a) { return norm(a) === v; });
+      g.classList.toggle("right", good); g.classList.toggle("wrong", !good);
+      if (good) ok++;
+    });
+    $("#gap-score").textContent = ok + " de " + GAPS.length + " bien" + (ok === GAPS.length ? ". Perfecto." : "");
+  }
+  $("#gap-check").addEventListener("click", checkGaps);
+  $("#gap-show").addEventListener("click", function () {
+    $$(".gap").forEach(function (g) { g.value = GAPS[+g.getAttribute("data-i")][0]; g.classList.remove("wrong"); g.classList.add("right"); });
+    $("#gap-score").textContent = "Solución puesta. Pulsa Borrar e inténtalo otra vez sin mirar.";
+  });
+  $("#gap-clear").addEventListener("click", function () {
+    $$(".gap").forEach(function (g) { g.value = ""; g.classList.remove("right", "wrong"); });
+    store("rep-gaps", {}); $("#gap-score").textContent = "";
+  });
+
+  /* ---------- de memoria ---------- */
+  var MEMO = [
+    ["Cabecera con comentario (#) al principio", /^\s*#.+/],
+    ["import re", /^\s*import\s+re\b/m],
+    ["Comentario encima de cada función", /#[^\n]*\n\s*def\s/],
+    ["def validar_...(parámetro):", /def\s+validar_\w*\s*\(\s*[A-Za-z]\w*\s*\)\s*:/],
+    ["Comprobar la longitud con len(...) y 10", /len\s*\(\s*\w+\s*\)\s*(!=|==)\s*10/],
+    ["re.search / match / fullmatch con PC", /re\.(search|match|fullmatch)\s*\(\s*r?["'][^"'\n]*PC/],
+    ["Cuatro números: [0-9]{4} o \\d{4}", /(\[0-9\]|\\d)\{4\}/],
+    ["Tres mayúsculas: [A-Z]{3}", /\[A-Z\]\{3\}/],
+    ["return True y return False", function (t) { return /return\s+True\b/.test(t) && /return\s+False\b/.test(t); }],
+    ["def registrar_...(lista, código):", /def\s+registrar_\w*\s*\(\s*\w+\s*,\s*\w+\s*\)\s*:/],
+    ["Comprobar duplicado con in / not in", /if\s+\w+\s+(not\s+)?in\s+\w+\s*:/],
+    ["Añadir con .append(...)", /\.append\s*\(\s*\w+\s*\)/],
+    ["def mostrar_...(lista):", /def\s+mostrar_\w*\s*\(\s*\w+\s*\)\s*:/],
+    ["Recorrer con for ... in ...:", /for\s+\w+\s+in\s+\w+\s*:/],
+    ["Lista vacía: nombre = []", /^\s*\w+\s*=\s*\[\s*\]/m],
+    ["Variable inicializada antes del while", /^\s*\w+\s*=\s*["']{2}/m],
+    ["while ... \"FIN\":", /while\s+[^\n]*["']FIN["'][^\n]*:/],
+    ["input(...)", /input\s*\(/],
+    ["Llamada a validar desde el programa principal", /^[ \t]+[^#\n]*validar_\w*\s*\(\s*\w+\s*\)/m],
+    ["Llamada a registrar desde el programa principal", /^[ \t]+[^#\n]*registrar_\w*\s*\(\s*\w+\s*,\s*\w+\s*\)/m],
+    ["Llamada final a mostrar sin sangría", /^mostrar_\w*\s*\(\s*\w+\s*\)/m]
+  ];
+  var WARN = [
+    ["true o false en minúscula: deben ser True / False", /(return|==|!=|=)\s*(true|false)\b/],
+    ["Print con mayúscula: es print", /\bPrint\s*\(/],
+    ["Llaves fuera de la f-string: f\"...\", {x}", /f["'][^"'\n]*["']\s*,\s*\{/],
+    ["Parámetro hecho de guiones bajos (_____)", /def\s+\w+\s*\(\s*_{2,}\s*\)/],
+    ["Un def, if, else, while o for sin dos puntos al final", /^\s*(def\s+\w+\s*\([^)]*\)|if\s[^:\n]*|else|while\s[^:\n]*|for\s[^:\n]*)\s*$/m],
+    ["Asignación = dentro de un if (debe ser ==)", /^\s*(if|while)\s+[^=!<>\n]*[^=!<>]=[^=][^\n]*:/m]
+  ];
+  var memo = $("#memo-text");
+  memo.value = store("rep-memo") || "";
+  memo.addEventListener("input", function () { store("rep-memo", memo.value); });
+  memo.addEventListener("keydown", function (e) {
+    if (e.key === "Tab" && !e.shiftKey) {
+      e.preventDefault();
+      var s = memo.selectionStart, en = memo.selectionEnd;
+      memo.value = memo.value.slice(0, s) + "    " + memo.value.slice(en);
+      memo.selectionStart = memo.selectionEnd = s + 4;
+      store("rep-memo", memo.value);
+    }
+  });
+  function test(rule, t) { return typeof rule === "function" ? rule(t) : rule.test(t); }
+  function renderMemo(checked) {
+    var t = memo.value, ok = 0;
+    $("#memo-list").innerHTML = MEMO.map(function (m) {
+      var good = checked && test(m[1], t); if (good) ok++;
+      var cls = !checked ? "skip" : good ? "pass" : "fail";
+      var ic = !checked ? "·" : good ? "✓" : "✗";
+      return '<li class="' + cls + '"><span class="ic">' + ic + "</span><span>" + esc(m[0]) + "</span></li>";
+    }).join("");
+    var warns = checked ? WARN.filter(function (w) { return w[1].test(t); }) : [];
+    $("#memo-warn").innerHTML = warns.map(function (w) { return '<li class="fail"><span class="ic">!</span><span>' + esc(w[0]) + "</span></li>"; }).join("");
+    $("#memo-score").textContent = checked ? ok + " de " + MEMO.length + " piezas" + (warns.length ? " · " + warns.length + " aviso" + (warns.length > 1 ? "s" : "") : "") : "";
+  }
+  $("#memo-check").addEventListener("click", function () { renderMemo(true); });
+  $("#memo-clear").addEventListener("click", function () { memo.value = ""; store("rep-memo", ""); renderMemo(false); });
+  renderMemo(false);
+
+  /* ---------- test ---------- */
+  var CATS = { re: "Expresiones regulares", val: "Validar códigos", fn: "Funciones", lista: "Listas y bucles", py: "Salida y errores" };
+  var Q = [
+    { c: "re", q: "¿Para qué sirve `import re` en este programa?", o: ["Carga la biblioteca de expresiones regulares para comprobar patrones en cadenas", "Reinicia el programa cuando hay un error", "Permite repetir el código varias veces", "Lee lo que escribe el usuario por teclado"], e: "`re` viene de *regular expressions*. Gracias a ella se puede usar `re.search(...)` para comprobar el formato del código." },
+    { c: "re", q: "En el patrón `r\"^PC-[0-9]{4}\"`, ¿qué indica el símbolo `^`?", o: ["Que el patrón tiene que estar al principio de la cadena", "Que las letras deben ir en mayúscula", "Que el patrón se repite", "Que niega todo el patrón"], e: "Fuera de corchetes, `^` ancla al principio. Sin él, `XXPC-1234...` también encontraría coincidencia porque `search` busca en cualquier parte." },
+    { c: "re", q: "En el patrón `r\"[A-Z]{3}$\"`, ¿qué indica `$`?", o: ["Que el patrón tiene que estar al final de la cadena", "Que es una variable", "Que el código vale dinero", "Que se acepta cualquier carácter"], e: "`$` ancla al final. Así se comprueba que las 3 mayúsculas son lo último del código." },
+    { c: "re", q: "¿Qué significa `[0-9]{4}`?", o: ["Exactamente cuatro dígitos seguidos", "Un número entre 0 y 4", "El número 4 repetido 9 veces", "Entre 0 y 9 caracteres cualesquiera"], e: "`[0-9]` es un dígito y `{4}` repite lo anterior exactamente 4 veces. Equivale a `\\d{4}`." },
+    { c: "re", q: "¿Qué acepta `[A-Z]`?", o: ["Una sola letra mayúscula de la A a la Z", "Cualquier letra, mayúscula o minúscula", "Solo las letras A y Z", "Tres letras mayúsculas"], e: "Un solo carácter, mayúscula, del rango A–Z. No acepta minúsculas ni la Ñ. Para que sean 3 se añade `{3}`." },
+    { c: "re", q: "¿Qué devuelve `re.search()` cuando NO encuentra el patrón?", o: ["None", "False", "0", "Un error"], e: "Devuelve un objeto Match si lo encuentra y `None` si no. Como `not None` es `True`, `if not re.search(...)` detecta que falla." },
+    { c: "re", q: "¿Para qué sirve la `r` delante de la cadena del patrón, como en `r\"^PC-[0-9]{4}\"`?", o: ["Es una cadena raw: las barras invertidas \\ se toman tal cual", "Convierte el texto a mayúsculas", "Hace que la cadena sea de solo lectura", "Sin ella re.search no funciona nunca"], e: "Es útil con patrones como `\\d`. En este patrón concreto no hay barras, así que funcionaría sin la `r`, pero es costumbre ponerla en expresiones regulares." },
+    { c: "re", q: "¿Qué línea comprueba el código ENTERO de una sola vez?", o: ["`re.fullmatch(r\"PC-\\d{4}[A-Z]{3}\", codigo)`", "`re.search(r\"PC\", codigo)`", "`re.search(r\"[A-Z]{3}\", codigo)`", "`re.search(r\"\\d{4}\", codigo)`"], e: "`fullmatch` exige que toda la cadena cumpla el patrón, así que no hace falta comprobar la longitud aparte. Las otras solo buscan un trozo." },
+    { c: "re", q: "¿Qué diferencia hay entre `re.search` y `re.match`?", o: ["search busca en cualquier parte; match solo al principio de la cadena", "search es para números y match para letras", "match devuelve True o False y search no", "No hay ninguna diferencia"], e: "`re.match(r\"PC\", \"XXPC\")` da None, pero `re.search` lo encuentra en la posición 2. Por eso con `search` se pone `^` para obligar a empezar por PC." },
+
+    { c: "val", q: "¿Cuál de estos códigos es válido?", o: ["`PC-1234ABC`", "`PC-1234abc`", "`PT-1234ABC`", "`PC1234ABCD`"], e: "10 caracteres, empieza por PC, guion, 4 números y 3 mayúsculas al final." },
+    { c: "val", q: "¿Por qué `PC-12345ABC` no es válido?", o: ["Tiene 11 caracteres y falla `len(codigo) != 10`", "No empieza por PC", "Termina en minúsculas", "No tiene guion"], e: "La primera comprobación es la longitud: 11 ≠ 10, `return False`." },
+    { c: "val", q: "¿Por qué `PC-123ABCD` no es válido?", o: ["Solo tiene 3 números después del guion", "Tiene más de 10 caracteres", "No empieza por PC", "Le falta el guion"], e: "Tiene 10 caracteres, pero `^PC-[0-9]{4}` necesita 4 dígitos y después del guion solo hay 3." },
+    { c: "val", q: "¿Por qué `PT-1234ABC` no es válido según el enunciado?", o: ["No comienza por PC", "Tiene 9 caracteres", "Termina en números", "Tiene dos guiones"], e: "Es el tercer ejemplo del enunciado: empieza por PT." },
+    { c: "val", q: "Si quitas la comprobación `if len(codigo) != 10`, ¿qué código incorrecto se colaría como válido?", o: ["`PC-1234XABC`", "`PC-1234abc`", "`PT-1234ABC`", "`PC-12ABC`"], e: "`PC-1234XABC` empieza por `PC-1234` y acaba en `ABC`, así que pasa las dos búsquedas. Solo la longitud (11) lo para." },
+    { c: "val", q: "En la versión de clase (`input(...).upper()`), ¿qué pasa si escribes `pc-1234abc`?", o: ["Se convierte en PC-1234ABC y se acepta como válido", "Se rechaza porque termina en minúsculas", "Da un error de Python", "Termina el programa"], e: "`.upper()` lo pasa todo a mayúsculas antes de validar. Ojo: el enunciado dice que `PC-1234abc` no es válido. Para respetarlo, compara solo FIN con `codigo.upper()` y no conviertas el código." },
+    { c: "val", q: "¿Por qué con `len == 10`, `^PC-[0-9]{4}` y `[A-Z]{3}$` el código queda totalmente comprobado?", o: ["Porque PC- (3) + 4 números + 3 letras suman exactamente 10, no queda hueco para nada más", "Porque re.search revisa todos los caracteres", "Porque [A-Z] también comprueba los números", "No queda comprobado del todo"], e: "3 + 4 + 3 = 10. El principio y el final están fijados y la longitud impide que haya algo en medio." },
+
+    { c: "fn", q: "En `def validar_codigo(codigo):`, ¿qué es `codigo`?", o: ["Un parámetro de entrada", "El valor que devuelve la función", "El nombre de la función", "Una biblioteca"], e: "Lo que va entre paréntesis en el `def` son los parámetros: los datos que recibe la función cuando se la llama." },
+    { c: "fn", q: "¿Qué pasa cuando se ejecuta un `return` dentro de una función?", o: ["La función termina en ese momento y devuelve el valor", "Sigue ejecutando el resto de líneas", "Vuelve al principio del while", "Imprime el valor por pantalla"], e: "Por eso en `validar_codigo` basta un `return False` para que no se miren las demás reglas." },
+    { c: "fn", q: "Si una función no tiene ningún `return`, ¿qué devuelve?", o: ["None", "True", "0", "Da error al llamarla"], e: "Toda función devuelve algo; si no hay `return`, devuelve `None`." },
+    { c: "fn", q: "¿Por qué la profe pide los nombres de función en infinitivo (validar, registrar, mostrar)?", o: ["Porque son acciones, igual que los métodos en programación orientada a objetos", "Porque Python da error si no", "Porque así ocupan menos memoria", "Porque es obligatorio en VS Code"], e: "Es una convención, no una regla de Python. Ejemplo de clase: un coche tiene los métodos frenar y acelerar." },
+    { c: "fn", q: "¿Qué línea LLAMA a una función (no la define)?", o: ["`resultado = validar_codigo(codigo)`", "`def validar_codigo(codigo):`", "`# FUNCIÓN 1: VALIDAR EL CÓDIGO`", "`import re`"], e: "El `def` la define. La llamada es usar su nombre con paréntesis; lo que devuelve se guarda en `resultado`." },
+    { c: "fn", q: "¿Cuántos parámetros recibe `registrar_equipo(equipos, codigo)`?", o: ["Dos: la lista y el código", "Uno: el código", "Ninguno", "Tres"], e: "Necesita la lista para buscar y añadir, y el código que se quiere registrar." },
+    { c: "fn", q: "¿Cuándo devuelve `False` la función `registrar_equipo`?", o: ["Cuando el código ya está en la lista", "Cuando el código no es válido", "Cuando la lista está vacía", "Nunca"], e: "`if codigo in equipos:` avisa del duplicado y hace `return False`. La validez se comprobó antes, con la otra función." },
+    { c: "fn", q: "VS Code subraya `validar_codigo` y dice que no está definido. En el vídeo, ¿por qué pasaba?", o: ["Porque el `def` de la función estaba comentado con #", "Porque faltaba import re", "Porque el nombre estaba en infinitivo", "Porque la lista estaba vacía"], e: "Se llamaba a la función desde el programa principal pero su cabecera estaba comentada. Al quitar el `#` desapareció el aviso." },
+    { c: "fn", q: "En el vídeo, `def validar_codigo(_____):` funcionaba aunque dentro se usaba `codigo`. ¿Por qué?", o: ["Porque `_____` es un nombre válido y dentro se usaba la variable codigo del programa principal", "Porque Python rellena los guiones bajos solo", "Porque los guiones bajos significan cualquier parámetro", "No funcionaba, daba error"], e: "Funciona por casualidad: la función ignoraba su parámetro y leía la variable global `codigo`. Lo correcto es `def validar_codigo(codigo):`." },
+    { c: "fn", q: "Según la profe, ¿qué es condición indispensable para aprobar?", o: ["Tener las funciones, al menos con su cabecera def y parámetros", "Usar while True", "No poner comentarios", "Usar programación orientada a objetos"], e: "Si no te da tiempo a desarrollar una, deja la cabecera y coméntala. Y recuerda: en el examen habrá dos funciones." },
+    { c: "fn", q: "Defines `def registrar_equipo(equipos, codigo):` pero la llamas con `registrar_equipo(codigo, equipos)`. ¿Qué pasa?", o: ["Los valores se intercambian y al hacer `codigo in equipos` da TypeError", "Python los ordena solo y funciona igual", "Registra el código dos veces", "Da SyntaxError al escribir la llamada"], e: "Los parámetros se asignan por posición. Dentro de la función `equipos` sería el texto y `codigo` la lista, y `lista in texto` da `TypeError: 'in <string>' requires string as left operand, not list`. Por eso la profe insistió en mantener el mismo orden." },
+    { c: "fn", q: "¿Qué valor guarda `resultado` en `resultado = validar_codigo(\"PC-1234ABC\")`?", o: ["True", "\"PC-1234ABC\"", "None", "\"codigo válido\""], e: "Se guarda lo que devuelve el `return` de la función. El texto \"codigo válido\" lo imprime después el programa principal." },
+
+    { c: "lista", q: "¿Qué crea `equipos = []`?", o: ["Una lista vacía", "Una cadena vacía", "Un diccionario", "Un error, falta un valor"], e: "Los corchetes vacíos crean una lista sin elementos. También valdría `list()`." },
+    { c: "lista", q: "¿Qué hace `equipos.append(codigo)`?", o: ["Añade el código al final de la lista", "Borra el código de la lista", "Comprueba si el código está en la lista", "Ordena la lista"], e: "`append` añade un elemento al final." },
+    { c: "lista", q: "¿Qué devuelve `codigo in equipos`?", o: ["True si el código ya está en la lista y False si no", "La posición del código", "El número de veces que aparece", "Siempre True"], e: "`in` comprueba si un elemento pertenece a la lista. Se usa para detectar duplicados." },
+    { c: "lista", q: "Si `equipos = [\"PC-1234ABC\", \"PC-8776GKD\", \"PC-6767PPP\"]`, ¿cuánto vale `len(equipos)`?", o: ["3", "30", "10", "2"], e: "`len` de una lista cuenta elementos, no caracteres." },
+    { c: "lista", q: "¿Cuándo termina el bucle `while codigo != \"FIN\":`?", o: ["Cuando codigo vale exactamente \"FIN\"", "Cuando el código es válido", "Después de 10 vueltas", "Cuando la lista está llena"], e: "Se repite mientras la condición sea verdadera. Si codigo es `\"FIN\"`, `\"FIN\" != \"FIN\"` es False y sale." },
+    { c: "lista", q: "¿Por qué se escribe `codigo = \"\"` antes del `while`?", o: ["Para que la variable exista y la condición sea verdadera la primera vez", "Para borrar la pantalla", "Para que el código sea válido", "No hace falta, es decoración"], e: "Si no existe, el `while` daría `NameError`. Al valer `\"\"`, es distinta de `\"FIN\"` y entra en el bucle." },
+    { c: "lista", q: "¿Para qué sirve el `if codigo != \"FIN\":` dentro del bucle?", o: ["Para no validar ni registrar la palabra FIN cuando el usuario quiere salir", "Para repetir el bucle dos veces", "Para convertir a mayúsculas", "Para mostrar la lista"], e: "El `input` está dentro del bucle: si escribe FIN, sin este `if` se intentaría validar \"FIN\" y saldría \"resultado invalido\"." },
+    { c: "lista", q: "En `for equipo in equipos:`, ¿qué es `equipo`?", o: ["Cada elemento de la lista, uno por vuelta", "La lista entera", "La posición (0, 1, 2...)", "Un contador de vueltas"], e: "En cada vuelta `equipo` toma el valor de un elemento, empezando por el primero." },
+    { c: "lista", q: "Tras ejecutar `registrar_equipo(equipos, \"PC-1234ABC\")` desde el programa principal, ¿la lista `equipos` del programa principal tiene el código?", o: ["Sí, porque append modifica la misma lista que se pasó a la función", "No, la función trabaja con una copia", "Solo si la función hace print", "Solo si se escribe global equipos"], e: "Las listas se pasan por referencia: la función recibe la misma lista, así que `append` dentro de la función se ve fuera. Por eso no hace falta devolver la lista." },
+    { c: "lista", q: "¿Por qué `mostrar_equipo(equipos)` va al final y sin sangría?", o: ["Para que se ejecute una sola vez, cuando ya se ha salido del while", "Para que se ejecute en cada vuelta", "Porque las funciones nunca llevan sangría", "Da igual dónde vaya"], e: "Sin sangría queda fuera del bucle. Con sangría se mostraría la lista después de cada código." },
+
+    { c: "py", q: "¿Qué tipo de dato devuelve siempre `input()`?", o: ["str (una cadena de texto)", "int", "bool", "Depende de lo que escriba el usuario"], e: "Aunque escribas números, `input` devuelve texto. Para número habría que usar `int(input(...))`." },
+    { c: "py", q: "Si hay 2 equipos, ¿qué imprime `print(\"total equipos registrados\", len(equipos))`?", o: ["total equipos registrados 2", "total equipos registrados2", "\"total equipos registrados\", 2", "Da error"], e: "`print` con varios valores separados por coma los escribe separados por un espacio." },
+    { c: "py", q: "¿Qué imprime `print(f\"equipo: \", {equipo})` si equipo vale PC-1234ABC? (es como estaba en el vídeo)", o: ["equipo:  {'PC-1234ABC'}", "equipo: PC-1234ABC", "equipo: {equipo}", "SyntaxError"], e: "Las llaves fuera de la f-string crean un conjunto (set) y se imprime con llaves y comillas. Lo correcto es `print(f\"equipo: {equipo}\")`." },
+    { c: "py", q: "¿Qué produce `print(f\"equipo: \"{equipo})`?", o: ["SyntaxError: invalid syntax. Perhaps you forgot a comma?", "equipo: PC-1234ABC", "NameError", "Nada, se ignora"], e: "Hay una cadena y unas llaves pegadas sin coma ni operador. Las llaves tienen que ir dentro de las comillas." },
+    { c: "py", q: "¿Qué pasa con `return false`?", o: ["NameError: false no existe, es False con mayúscula", "Devuelve False", "Devuelve None", "SyntaxError"], e: "En Python los booleanos son `True` y `False`. `false` se interpreta como una variable que no existe." },
+    { c: "py", q: "¿Qué pasa al ejecutar `Print(\"hola\")`?", o: ["NameError: Python distingue mayúsculas y minúsculas", "Imprime hola", "Imprime HOLA", "SyntaxError"], e: "La función es `print` en minúsculas. `Print` es otro nombre que no existe." },
+    { c: "py", q: "¿Qué indica en Python qué líneas van dentro de un if, while o def?", o: ["La sangría (indentación), normalmente 4 espacios", "Las llaves { }", "La palabra end", "Los paréntesis"], e: "Python es un lenguaje indentado: el bloque lo marca la sangría, después de los dos puntos." },
+    { c: "py", q: "Con el programa de clase, introduces `PC-1234ABC` dos veces. ¿Qué imprime la segunda vez?", o: ["codigo válido\nerror: el equipo está registrado\nequipo no registrado", "codigo válido\nequipo registrado", "resultado invalido", "error: el equipo está registrado"], e: "Primero valida (es válido), luego `registrar_equipo` lo encuentra en la lista, imprime el error y devuelve False, y el programa principal imprime \"equipo no registrado\"." },
+    { c: "py", q: "Con el programa de clase, escribes `FIN` nada más empezar. ¿Qué sale?", o: ["no hay pc registrados", "total equipos registrados 0", "resultado invalido", "Nada"], e: "Sale del while sin registrar nada y `mostrar_equipo` ve que `len(equipos) == 0`." },
+    { c: "py", q: "¿Qué diferencia hay entre `=` y `==`?", o: ["= asigna un valor; == compara dos valores", "Son lo mismo", "== asigna y = compara", "= solo se usa con números"], e: "`resultado = validar_codigo(codigo)` asigna; `if resultado == True:` compara." }
+  ];
+
+  var quiz = { cat: "all", order: [], idx: 0, right: 0, wrong: [], answered: false, opts: [] };
+  var catsEl = $("#cats");
+  [["all", "Todo (" + Q.length + ")"]].concat(Object.keys(CATS).map(function (k) { return [k, CATS[k] + " (" + Q.filter(function (q) { return q.c === k; }).length + ")"]; })).forEach(function (c) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = c[1]; b.setAttribute("data-c", c[0]);
+    b.setAttribute("aria-pressed", c[0] === "all");
+    b.addEventListener("click", function () { startQuiz(c[0]); });
+    catsEl.appendChild(b);
+  });
+  function startQuiz(cat, only) {
+    quiz.cat = cat;
+    $$("#cats .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-c") === cat); });
+    var pool = only || Q.map(function (_, i) { return i; }).filter(function (i) { return cat === "all" || Q[i].c === cat; });
+    quiz.order = shuffle(pool); quiz.idx = 0; quiz.right = 0; quiz.wrong = []; renderQ();
+  }
+  function renderQ() {
+    var card = $("#qcard");
+    if (quiz.idx >= quiz.order.length) return renderResult();
+    var q = Q[quiz.order[quiz.idx]];
+    quiz.answered = false;
+    quiz.opts = shuffle(q.o.map(function (t, i) { return { t: t, ok: i === 0 }; }));
+    var pct = Math.round(quiz.idx / quiz.order.length * 100);
+    card.innerHTML =
+      '<div class="qmeta"><span>Pregunta ' + (quiz.idx + 1) + " de " + quiz.order.length + " · " + esc(CATS[q.c]) + '</span><span>Aciertos: ' + quiz.right + "</span></div>" +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="qtext" id="qtext">' + md(q.q) + "</p>" +
+      '<div class="opts" role="group" aria-labelledby="qtext">' + quiz.opts.map(function (o, i) {
+        return '<button class="opt" type="button" data-i="' + i + '"><span class="k">' + (i + 1) + "</span><span>" + md(o.t) + "</span></button>";
+      }).join("") + "</div>" +
+      '<div id="qexp"></div>' +
+      '<div class="qnav"><span class="kbd-hint">1–4 para responder · Enter para seguir</span><button class="btn" id="qnext" hidden>Siguiente</button></div>';
+    $$(".opt", card).forEach(function (b) { b.addEventListener("click", function () { answer(+b.getAttribute("data-i")); }); });
+    $("#qnext").addEventListener("click", next);
+  }
+  function answer(i) {
+    if (quiz.answered) return;
+    quiz.answered = true;
+    var q = Q[quiz.order[quiz.idx]], o = quiz.opts[i];
+    if (o.ok) quiz.right++; else quiz.wrong.push(quiz.order[quiz.idx]);
+    $$(".opt").forEach(function (b, k) {
+      b.disabled = true;
+      if (quiz.opts[k].ok) b.classList.add("correct");
+      else if (k === i) b.classList.add("chosen-wrong");
+    });
+    $("#qexp").innerHTML = '<div class="exp"><b class="' + (o.ok ? "ok" : "bad") + '">' + (o.ok ? "Correcto. " : "No. ") + "</b>" + md(q.e).replace(/\*([^*]+)\*/g, "<em>$1</em>") + "</div>";
+    var nb = $("#qnext"); nb.hidden = false; nb.textContent = quiz.idx + 1 >= quiz.order.length ? "Ver resultado" : "Siguiente"; nb.focus({ preventScroll: true });
+  }
+  function next() { quiz.idx++; renderQ(); }
+  function renderResult() {
+    var total = quiz.order.length, nota = total ? Math.round(quiz.right / total * 100) / 10 : 0;
+    var best = store("rep-best") || 0;
+    if (quiz.cat === "all" && total === Q.length && nota > best) { best = nota; store("rep-best", nota); }
+    var msg = nota >= 8 ? "Muy bien. Repasa las falladas y estás listo." : nota >= 5 ? "Aprobado. Repasa las falladas y vuelve a intentarlo." : "Todavía flojo. Vuelve a la sección de código y repite.";
+    $("#qcard").innerHTML = '<div class="result"><p class="eyebrow">Resultado</p><p class="big">' + nota.toFixed(1).replace(".", ",") + '<span style="font-size:0.4em; color:var(--muted)"> / 10</span></p>' +
+      "<p>" + quiz.right + " de " + total + " correctas. " + msg + "</p>" +
+      (best ? '<p style="color:var(--muted); font-size:0.9rem">Mejor nota en el test completo: ' + best.toFixed(1).replace(".", ",") + "</p>" : "") +
+      '<div class="qnav" style="justify-content:center">' + (quiz.wrong.length ? '<button class="btn" id="qwrong">Repetir las ' + quiz.wrong.length + " falladas</button>" : "") + '<button class="btn ghost" id="qagain">Nuevo test barajado</button></div>' +
+      (quiz.wrong.length ? '<div class="review"><h3 style="font-size:1rem">Las que fallaste</h3>' + quiz.wrong.map(function (k) { return "<div><strong>" + md(Q[k].q) + "</strong><br>Respuesta: " + md(Q[k].o[0]) + "</div>"; }).join("") + "</div>" : "") +
+      "</div>";
+    if (quiz.wrong.length) $("#qwrong").addEventListener("click", function () { startQuiz(quiz.cat, quiz.wrong.slice()); });
+    $("#qagain").addEventListener("click", function () { startQuiz(quiz.cat); });
+  }
+  $("#q-restart").addEventListener("click", function () { startQuiz(quiz.cat); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+    var card = $("#qcard"), r = card.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    if (/^[1-4]$/.test(e.key) && !quiz.answered && quiz.idx < quiz.order.length) { var i = +e.key - 1; if (i < quiz.opts.length) { e.preventDefault(); answer(i); } }
+    else if (e.key === "Enter" && quiz.answered && quiz.idx < quiz.order.length && t.id !== "qnext") { e.preventDefault(); next(); }
+  });
+  $("#qcount").textContent = Q.length;
+  startQuiz("all");
+})();
+</script>
+</body>
+</html>

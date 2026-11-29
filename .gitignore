@@ -1,0 +1,5 @@
+# Configuración local de Claude Code
+.claude/
+# Fuente de la versión publicada como Artifact (index.html es la página completa)
+repaso-registro-equipos.html
+__pycache__/
